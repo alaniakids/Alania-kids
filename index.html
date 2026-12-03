@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alania Kids — детская одежда во Владикавказе</title>
+  <meta name="description" content="Alania Kids — магазин детской одежды во Владикавказе. Новинки, скидки, доставка.">
+  <meta name="theme-color" content="#2F6B5E">
+
+  <!-- Шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <!-- Наш стиль -->
+  <link rel="stylesheet" href="css/alania.css">
+</head>
+<body>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Alania Kids — на главную">
+        <span class="logo-mark">
+          <!-- Звёздочка-логотип -->
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-name">ALANIA</span>
+          <span class="logo-sub">kids</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Избранное -->
+        <button class="icon-btn" id="open-favorites" aria-label="Избранное">
+          <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="count-badge" id="fav-count" data-count="0"></span>
+        </button>
+        <!-- Личный кабинет (заработает на Этапе 2) -->
+        <button class="icon-btn" id="open-account" aria-label="Личный кабинет">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <!-- Корзина -->
+        <button class="icon-btn" id="open-cart" aria-label="Корзина">
+          <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+          <span class="count-badge" id="cart-count" data-count="0"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= КАТЕГОРИИ ================= -->
+    <nav class="categories" id="categories">
+      <button class="chip active" data-cat="all">Все</button>
+      <button class="chip" data-cat="sale">🔥 Скидки</button>
+      <button class="chip" data-cat="new">✨ Новинки</button>
+      <button class="chip" data-cat="girls">Девочки</button>
+      <button class="chip" data-cat="boys">Мальчики</button>
+      <button class="chip" data-cat="baby">Малыши</button>
+      <button class="chip" data-cat="outerwear">Верхняя одежда</button>
+      <button class="chip" data-cat="dresses">Платья</button>
+      <button class="chip" data-cat="sets">Костюмы</button>
+      <button class="chip" data-cat="shoes">Обувь</button>
+      <button class="chip" data-cat="accessories">Аксессуары</button>
+    </nav>
+
+    <!-- ================= БАННЕР ================= -->
+    <section class="hero">
+      <h1>Одежда, в которой<br>детям уютно ☀️</h1>
+      <p>Качественные вещи для малышей, девочек и мальчиков. Магазин во Владикавказе и доставка.</p>
+      <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+    </section>
+
+    <!-- ================= КАТАЛОГ ================= -->
+    <section class="section" id="catalog">
+      <h2 class="section-title" id="catalog-title">Каталог</h2>
+      <div class="products" id="products">
+        <!-- Товары появятся здесь автоматически -->
+      </div>
+      <div class="empty hidden" id="products-empty">
+        <div class="empty-icon">🧸</div>
+        <p>В этой категории пока нет товаров</p>
+      </div>
+    </section>
+
+    <!-- ================= ОТЗЫВЫ ================= -->
+    <section class="section" id="reviews-section">
+      <h2 class="section-title">Отзывы покупателей</h2>
+      <div class="reviews" id="reviews">
+        <!-- Отзывы появятся здесь автоматически -->
+      </div>
+      <button class="btn btn-outline btn-block" id="open-review" style="margin-top:16px">
+        ✍️ Оставить отзыв
+      </button>
+    </section>
+
+    <!-- ================= КОНТАКТЫ ================= -->
+    <section class="section" id="contacts">
+      <h2 class="section-title">Как нас найти</h2>
+      <div class="review-card" style="max-width:none">
+        <p style="margin-bottom:10px">📍 <b>г. Владикавказ, ул. Весенняя, 7/10</b><br>
+          <span style="color:var(--muted);font-size:14px">Республика Северная Осетия — Алания</span></p>
+        <p style="margin-bottom:6px">📞 <a href="tel:+79284977870"><b>+7 928 497-78-70</b></a></p>
+        <p style="margin-bottom:14px">💬 <a href="https://wa.me/79890388543" target="_blank" rel="noopener"><b>WhatsApp: +7 989 038-85-43</b></a></p>
+        <a class="btn btn-outline btn-block"
+           href="https://yandex.ru/maps/?text=Владикавказ,%20улица%20Весенняя,%207/10"
+           target="_blank" rel="noopener">🗺 Открыть на карте</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ПОДВАЛ ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Покупателям</h4>
+          <a href="#catalog">Каталог</a>
+          <a href="#reviews-section">Отзывы</a>
+          <a href="#contacts">Доставка и самовывоз</a>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <a href="tel:+79284977870">+7 928 497-78-70</a>
+          <a href="https://wa.me/79890388543" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/alania_kids_vld" target="_blank" rel="noopener">Instagram*: @alania_kids_vld</a>
+        </div>
+        <div>
+          <h4>Адрес</h4>
+          <a href="#contacts">г. Владикавказ,<br>ул. Весенняя, 7/10</a>
+        </div>
+      </div>
+
+      <p class="footer-copy">
+        © <span id="year"></span> Alania Kids. Все права защищены.<br>
+        * Instagram принадлежит компании Meta, признанной экстремистской и запрещённой на территории РФ.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= МОДАЛЬНЫЕ ОКНА И КОРЗИНА ================= -->
+  <div class="modal hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__dialog" id="product-modal-body"></div>
+  </div>
+
+  <div class="modal hidden" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="modal__dialog" id="review-modal-body">
+      <h3 id="review-modal-title">Ваш отзыв</h3>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal__dialog" id="checkout-modal-body">
+      <h3 id="checkout-modal-title">Оформление заказа</h3>
+    </div>
+  </div>
+
+  <aside class="drawer hidden" id="cart-drawer" aria-label="Корзина">
+    <div class="drawer__header">
+      <h3>Корзина</h3>
+      <button class="icon-btn" id="close-cart" aria-label="Закрыть корзину">✕</button>
+    </div>
+    <div class="drawer__body" id="cart-items"></div>
+    <div class="drawer__footer">
+      <div class="cart-total">
+        <span>Итого:</span>
+        <strong id="cart-total">0 ₽</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="open-checkout">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <!-- ================= КНОПКА БЫСТРОЙ СВЯЗИ ================= -->
+  <div class="contact-fab" id="contact-fab">
+    <div class="contact-menu hidden" id="contact-menu">
+      <a href="https://wa.me/79890388543" target="_blank" rel="noopener">WhatsApp ✆</a>
+      <a href="tel:+79284977870">Позвонить ☎</a>
+      <a href="https://instagram.com/alania_kids_vld" target="_blank" rel="noopener">Instagram ◎</a>
+      <a href="https://yandex.ru/maps/?text=Владикавказ,%20улица%20Весенняя,%207/10" target="_blank" rel="noopener">Адрес 📍</a>
+    </div>
+    <button class="fab-btn" id="fab-toggle" aria-label="Быстрая связь">💬</button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
