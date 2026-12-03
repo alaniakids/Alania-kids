@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админка — Alania Kids</title>
+  <!--
+    ===========================================
+    ALANIA KIDS — админка
+    Файл: admin.html
+    Работу страницы обеспечивает js/admin.js
+    ===========================================
+  -->
+  <style>
+    :root {
+      --green: #2F6B5E;
+      --green-light: #E3F0EC;
+      --coral: #E8735A;
+      --red: #D64545;
+      --text: #2B2B2B;
+      --muted: #7A7A7A;
+      --line: #E5E5E5;
+      --bg: #F7F7F5;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .hidden { display: none !important; }
+    h1, h2, h3 { margin: 0; }
+
+    /* ---------- кнопки и поля ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 18px; border: none; border-radius: 10px;
+      background: var(--green); color: #fff;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .btn-outline { background: #fff; color: var(--green); border: 1.5px solid var(--green); }
+    .btn-coral { background: var(--coral); }
+    .btn-danger { background: #fff; color: var(--red); border: 1.5px solid var(--red); }
+    .btn-small { padding: 7px 12px; font-size: 14px; }
+    .btn-icon {
+      width: 36px; height: 36px; padding: 0; flex: none;
+      background: #fff; color: var(--muted); border: 1px solid var(--line);
+    }
+
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .hint { font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 4px; }
+    input[type="text"], input[type="number"], input[type="password"], input[type="search"], textarea {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 10px;
+      font: inherit; background: #fff;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--green-light); border-color: var(--green); }
+    textarea { min-height: 100px; resize: vertical; }
+    .field { margin-bottom: 18px; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row > * { flex: 1; }
+
+    /* ---------- вход ---------- */
+    .login {
+      max-width: 420px; margin: 60px auto; padding: 28px;
+      background: #fff; border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    }
+    .login h1 { font-size: 22px; color: var(--green); margin-bottom: 6px; }
+    .login p { color: var(--muted); margin: 0 0 20px; }
+    .error { color: var(--red); font-size: 14px; margin: 0 0 14px; }
+
+    /* ---------- шапка ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line);
+    }
+    .topbar h1 { font-size: 18px; color: var(--green); flex: 1; }
+    .unsaved {
+      font-size: 13px; color: var(--coral); font-weight: 600;
+      padding: 4px 10px; border-radius: 20px; background: #FDE3D9;
+    }
+    .status { font-size: 13px; color: var(--muted); padding: 8px 16px 0; }
+
+    /* ---------- список товаров ---------- */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+    .toolbar input { flex: 1; }
+    .product-list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px; background: #fff; border-radius: var(--radius);
+      border: 1px solid var(--line); cursor: pointer;
+    }
+    .item img { width: 60px; height: 80px; object-fit: cover; border-radius: 8px; flex: none; background: var(--bg); }
+    .item__info { flex: 1; min-width: 0; }
+    .item__title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item__meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .item__price { font-weight: 700; margin-top: 4px; }
+    .item__price s { color: var(--muted); font-weight: 400; margin-left: 6px; }
+    .tag {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 2px 8px; border-radius: 20px; margin-right: 4px;
+    }
+    .tag-sale { background: #FDE3D9; color: var(--red); }
+    .tag-new { background: var(--green-light); color: var(--green); }
+    .tag-out { background: #EEE; color: var(--muted); }
+    .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+    /* ---------- окно редактирования ---------- */
+    .modal {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 20px 10px; overflow-y: auto;
+      background: rgba(0,0,0,.4);
+    }
+    .modal__box {
+      width: 100%; max-width: 640px;
+      background: #fff; border-radius: var(--radius); padding: 22px;
+    }
+    .modal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .modal__head h2 { font-size: 20px; }
+    .section-title { font-size: 16px; font-weight: 700; margin: 24px 0 10px; color: var(--green); }
+
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cats label {
+      display: inline-flex; align-items: center; gap: 6px; margin: 0;
+      padding: 7px 12px; border: 1px solid var(--line); border-radius: 20px;
+      font-weight: 400; cursor: pointer; background: #fff;
+    }
+    .check { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+    .check input { width: 18px; height: 18px; }
+
+    .lines { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+    .lines .row input[type="color"] {
+      flex: none; width: 44px; height: 40px; padding: 2px;
+      border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    }
+
+    .photos { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .photo {
+      position: relative; width: 90px; height: 120px;
+      border-radius: 8px; overflow: hidden; background: var(--bg);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo__first {
+      position: absolute; left: 4px; top: 4px;
+      font-size: 11px; font-weight: 600; color: #fff;
+      background: var(--green); padding: 2px 6px; border-radius: 6px;
+    }
+    .photo__btns { position: absolute; left: 0; right: 0; bottom: 0; display: flex; }
+    .photo__btns button {
+      flex: 1; padding: 5px 0; border: none;
+      background: rgba(0,0,0,.55); color: #fff; font-size: 14px; cursor: pointer;
+    }
+    .upload {
+      display: flex; align-items: center; justify-content: center;
+      width: 90px; height: 120px; border: 2px dashed var(--line);
+      border-radius: 8px; color: var(--muted); font-size: 30px; cursor: pointer; margin: 0;
+    }
+    .upload input { display: none; }
+    .modal__foot {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);
+    }
+    .modal__foot .spacer { flex: 1; }
+
+    /* ---------- уведомления и загрузка ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 100;
+      transform: translateX(-50%) translateY(20px);
+      max-width: 90%; padding: 12px 18px; border-radius: 10px;
+      background: var(--text); color: #fff; font-size: 14px;
+      opacity: 0; pointer-events: none; transition: .25s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .loading {
+      position: fixed; inset: 0; z-index: 90;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: rgba(255,255,255,.85); font-weight: 600; color: var(--green);
+    }
+    .spinner {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 4px solid var(--green-light); border-top-color: var(--green);
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 520px) {
+      .topbar h1 { flex-basis: 100%; }
+      .topbar .btn { flex: 1; }
+      .modal { padding: 0; }
+      .modal__box { border-radius: 0; min-height: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ВХОД ================= -->
+  <section id="login-screen" class="login">
+    <h1>Alania Kids · Админка</h1>
+    <p>Данные для входа сохранятся только на этом устройстве.</p>
+    <p id="login-error" class="error hidden"></p>
+    <form id="login-form">
+      <div class="field">
+        <label for="gh-owner">Владелец репозитория (логин на GitHub)</label>
+        <input type="text" id="gh-owner" required placeholder="Например, alaniakids">
+      </div>
+      <div class="field">
+        <label for="gh-repo">Название репозитория</label>
+        <input type="text" id="gh-repo" required placeholder="Alania-kids">
+      </div>
+      <div class="field">
+        <label for="gh-token">Токен доступа (Personal Access Token)</label>
+        <input type="password" id="gh-token" required placeholder="github_pat_...">
+      </div>
+      <button type="submit" class="btn" style="width:100%">Войти</button>
+    </form>
+  </section>
+
+  <!-- ================= ПАНЕЛЬ ТОВАРОВ ================= -->
+  <div id="admin-screen" class="hidden">
+    <header class="topbar">
+      <h1>Alania Kids · Товары</h1>
+      <span id="unsaved-badge" class="unsaved hidden">Есть несохранённые изменения</span>
+      <button type="button" id="add-product" class="btn btn-small">+ Добавить товар</button>
+      <button type="button" id="publish-btn" class="btn btn-coral btn-small" disabled>Опубликовать</button>
+      <button type="button" id="logout-btn" class="btn btn-outline btn-small">Выйти</button>
+    </header>
+    <div id="status-bar" class="status"></div>
+
+    <main class="wrap">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Поиск по названию">
+      </div>
+      <div id="product-list" class="product-list"></div>
+      <div id="list-empty" class="empty hidden">Товаров пока нет. Нажмите «Добавить товар».</div>
+    </main>
+  </div>
+
+  <!-- ================= ОКНО РЕДАКТИРОВАНИЯ ================= -->
+  <div id="editor-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h2 id="editor-title">Новый товар</h2>
+        <button type="button" class="btn btn-icon" data-close aria-label="Закрыть">✕</button>
+      </div>
+
+      <form id="editor-form" autocomplete="off">
+        <div class="field">
+          <label for="f-title">Название</label>
+          <input type="text" id="f-title" required placeholder="Например, Платье «Ромашка»">
+        </div>
+
+        <div class="row field">
+          <div>
+            <label for="f-price">Цена, ₽</label>
+            <input type="number" id="f-price" min="0" step="1" required>
+          </div>
+          <div>
+            <label for="f-oldprice">Старая цена, ₽</label>
+            <input type="number" id="f-oldprice" min="0" step="1">
+            <div class="hint">Заполните, если есть скидка</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check"><input type="checkbox" id="f-isnew"> Новинка</label>
+        </div>
+
+        <div class="section-title">Категории</div>
+        <div class="cats" id="f-cats">
+          <label><input type="checkbox" name="cats" value="girls"> Девочки</label>
+          <label><input type="checkbox" name="cats" value="boys"> Мальчики</label>
+          <label><input type="checkbox" name="cats" value="baby"> Малыши</label>
+          <label><input type="checkbox" name="cats" value="outerwear"> Верхняя одежда</label>
+          <label><input type="checkbox" name="cats" value="dresses"> Платья</label>
+          <label><input type="checkbox" name="cats" value="sets"> Костюмы</label>
+          <label><input type="checkbox" name="cats" value="shoes"> Обувь</label>
+          <label><input type="checkbox" name="cats" value="accessories"> Аксессуары</label>
+        </div>
+
+        <div class="section-title">Фото</div>
+        <div class="photos" id="photos-list">
+          <label class="upload" title="Добавить фото">
+            +
+            <input type="file" id="photo-input" accept="image/*" multiple>
+          </label>
+        </div>
+        <div class="hint">Первое фото показывается на карточке. Стрелками можно менять порядок.</div>
+
+        <div class="section-title">Размеры и остатки</div>
+        <div class="lines" id="sizes-list"></div>
+        <button type="button" id="add-size" class="btn btn-outline btn-small">+ Размер</button>
+        <div class="hint">Остаток 0 — размер будет зачёркнут на сайте.</div>
+
+        <div class="section-title">Цвета</div>
+        <div class="lines" id="colors-list"></div>
+        <button type="button" id="add-color" class="btn btn-outline btn-small">+ Цвет</button>
+
+        <div class="section-title">Характеристики</div>
+        <div class="lines" id="details-list"></div>
+        <button type="button" id="add-detail" class="btn btn-outline btn-small">+ Строка</button>
+        <div class="hint">Например: Состав — 100% хлопок</div>
+
+        <div class="section-title">Описание</div>
+        <div class="field">
+          <textarea id="f-description" placeholder="Пара предложений о товаре"></textarea>
+        </div>
+
+        <div class="modal__foot">
+          <button type="button" id="delete-product" class="btn btn-danger">Удалить товар</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-outline" data-close>Отмена</button>
+          <button type="submit" class="btn">Готово</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <div>Загрузка…</div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
+<!-- конец файла admin.html -->
